@@ -1,0 +1,38 @@
+[project]
+name = "notificador-fuerte"
+version = "0.1.0"
+description = "Envía notificaciones de GNOME desde la consola"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+    { name = "Pablo Ventura", email = "pablogventura@gmail.com" },
+]
+keywords = ["gnome", "notifications", "dbus"]
+classifiers = [
+    "Environment :: X11 Applications :: Gnome",
+    "Operating System :: POSIX :: Linux",
+    "Programming Language :: Python :: 3",
+    "Topic :: Desktop Environment :: Gnome",
+]
+dependencies = [
+    "jeepney>=0.8",
+]
+
+[project.urls]
+Homepage = "https://github.com/pablogventura/notificador-fuerte"
+Repository = "https://github.com/pablogventura/notificador-fuerte"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8",
+]
+
+[project.scripts]
+notificar = "notificador_fuerte.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
